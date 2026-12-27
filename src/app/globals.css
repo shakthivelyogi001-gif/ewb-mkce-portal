@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg-base: #0b0f17;
+  --color-bg-surface: #111827;
+  --color-bg-elevated: #161f31;
+  --color-accent-emerald: #10b981;
+  --color-accent-blue: #3b82f6;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-base: #0b0f17;
+  --bg-surface: #111827;
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --emerald: #10b981;
+  --royal-blue: #3b82f6;
+}
+
+html,
+body {
+  background-color: #0b0f17;
+  color: #f1f5f9;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.glass-card {
+  background: rgba(17, 24, 39, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  backdrop-filter: blur(12px);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 40px -12px rgba(16, 185, 129, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 40px -12px rgba(59, 130, 246, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
