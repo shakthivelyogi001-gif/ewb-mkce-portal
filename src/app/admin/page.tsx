@@ -77,8 +77,9 @@ export default async function AdminPage() {
     .eq("id", user.id)
     .single();
 
-  if (!profile?.role) {
-    redirect("/login?error=unauthorized_role");
+  const allowedAdminRoles = ["super_admin", "treasurer", "pr_secretary"];
+  if (!profile?.role || !allowedAdminRoles.includes(profile.role)) {
+    redirect("/login?tab=office_bearer&error=unauthorized_role");
   }
 
   const role = profile.role as UserRole;

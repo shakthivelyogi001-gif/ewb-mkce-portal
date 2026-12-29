@@ -2,16 +2,22 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isSupabaseConfigured } from "./config";
 
+const ADMIN_ROLES = new Set(["super_admin", "treasurer", "pr_secretary"]);
+
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request });
 
   const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
+  const isMemberRoute = request.nextUrl.pathname.startsWith("/member");
   const isLoginRoute = request.nextUrl.pathname.startsWith("/login");
 
   if (!isSupabaseConfigured()) {
     // When Supabase credentials are not yet configured, allow /login to display setup instructions
-    // and let /admin show a helpful preview notice or redirect based on demo flag.
-    if (isAdminRoute && process.env.NEXT_PUBLIC_ENABLE_DEMO_FALLBACK === "false") {
+    // and let /admin or /member show a helpful preview notice or redirect based on demo flag.
+    if (
+      (isAdminRoute || isMemberRoute) &&
+      process.env.NEXT_PUBLIC_ENABLE_DEMO_FALLBACK === "false"
+    ) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       return NextResponse.redirect(url);
@@ -51,6 +57,15 @@ export async function updateSession(request: NextRequest) {
   if (isAdminRoute && !user) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
+    url.searchParams.set("tab", "office_bearer");
+    url.searchParams.set("next", request.nextUrl.pathname);
+    return NextResponse.redirect(url);
+  }
+
+  if (isMemberRoute && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    url.searchParams.set("tab", "member");
     url.searchParams.set("next", request.nextUrl.pathname);
     return NextResponse.redirect(url);
   }
@@ -62,9 +77,10 @@ export async function updateSession(request: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    if (!profile?.role) {
+    if (!profile?.role || !ADMIN_ROLES.has(profile.role)) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
+      url.searchParams.set("tab", "office_bearer");
       url.searchParams.set("error", "unauthorized_role");
       return NextResponse.redirect(url);
     }
@@ -77,9 +93,14 @@ export async function updateSession(request: NextRequest) {
       .eq("id", user.id)
       .single();
 
-    if (profile?.role) {
+    if (profile?.role && ADMIN_ROLES.has(profile.role)) {
       const url = request.nextUrl.clone();
       url.pathname = "/admin";
+      return NextResponse.redirect(url);
+    }
+    if (profile?.role === "member") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/member";
       return NextResponse.redirect(url);
     }
   }
