@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Mail, ShieldCheck, Users } from "lucide-react";
 import { getTeamMembers } from "@/lib/data";
 import { getInitials, safeUrl } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Office Bearers & Team",
+  description:
+    "Meet the faculty coordinator and student office bearers leading Engineers Without Borders (EWB) India — MKCE Chapter (AAROH Student Club).",
+};
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -17,22 +24,22 @@ export default async function TeamPage() {
 
   return (
     <div className="bg-grid-pattern min-h-[80vh]">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8">
+        <div className="animate-fade-up max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
             <Users className="h-3.5 w-3.5" />
             Official Leadership Directory
           </div>
           <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
             Office Bearers — <span className="text-emerald-400">MKCE Chapter</span>
           </h1>
-          <p className="mt-3 text-base text-slate-300">
+          <p className="mt-3 text-[15px] leading-relaxed text-slate-300 sm:text-base">
             Meet the faculty mentor and student office bearers steering Engineers
             Without Borders (EWB) India at M. Kumarasamy College of Engineering, Karur.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="animate-fade-up-delay-1 mt-10 grid gap-5 sm:mt-12 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {members.map((member) => {
             const isFaculty = member.role.toLowerCase().includes("faculty");
             const isTopExec =

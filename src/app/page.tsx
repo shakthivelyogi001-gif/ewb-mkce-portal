@@ -50,14 +50,14 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-emerald-500/12 blur-[120px]" />
         <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-blue-500/12 blur-[120px]" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-300">
-              <Compass className="h-3.5 w-3.5" />
-              M. Kumarasamy College of Engineering, Karur
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:gap-12 sm:px-6 sm:py-20 lg:grid-cols-12 lg:px-8 lg:py-24">
+          <div className="animate-fade-up lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-emerald-300 sm:text-xs">
+              <Compass className="h-3.5 w-3.5 shrink-0" />
+              <span>M. Kumarasamy College of Engineering, Karur</span>
             </div>
 
-            <h1 className="mt-5 font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 font-display text-[2.25rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
               Engineering{" "}
               <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-400 bg-clip-text text-transparent">
                 Sustainable
@@ -65,32 +65,33 @@ export default async function HomePage() {
               Communities
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate-300 sm:text-lg">
               The official student chapter portal of{" "}
               <strong className="font-semibold text-white">
                 Engineers Without Borders (EWB) India — MKCE Chapter
-              </strong>
-              . We unite engineers across disciplines to build resilient water,
-              clean-energy, and rural infrastructure solutions across Tamil Nadu.
+              </strong>{" "}
+              <span className="text-emerald-300/90">(AAROH Student Club)</span>. We unite
+              engineers across disciplines to build resilient water, clean-energy, and
+              rural infrastructure solutions across Tamil Nadu.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link
                 href="/join"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/50 transition-all hover:from-emerald-400 hover:to-teal-400"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-950/50 transition-all duration-200 hover:-translate-y-0.5 hover:from-emerald-400 hover:to-teal-400"
               >
                 Join EWB MKCE
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#111827] px-6 py-3 text-sm font-semibold text-white transition-all hover:border-blue-500/50 hover:bg-blue-500/10"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-[#111827]/90 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500/50 hover:bg-blue-500/10"
               >
                 Explore Events
               </Link>
               <Link
                 href="/verify"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200 transition-all hover:border-emerald-500/40 hover:text-emerald-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-medium text-slate-200 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/40 hover:text-emerald-300"
               >
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 Verify Certificate
@@ -98,7 +99,7 @@ export default async function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="animate-fade-up-delay-1 lg:col-span-5">
             <CountdownTimer event={nextEvent} />
           </div>
         </div>
@@ -288,7 +289,7 @@ export default async function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="glass-card group rounded-2xl p-5 transition-all hover:-translate-y-0.5 hover:border-emerald-500/35"
+                className="glass-card group rounded-2xl p-5 transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/35 hover:shadow-lg hover:shadow-emerald-950/30"
               >
                 <div className={`inline-flex rounded-xl border p-2.5 ${item.color}`}>
                   <Icon className="h-5 w-5" />

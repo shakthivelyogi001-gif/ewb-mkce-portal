@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -18,6 +19,25 @@ import { VideoEmbedCard } from "@/components/VideoEmbedCard";
 import { EventQrCode } from "@/components/EventQrCode";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const event = await getEventById(id);
+  if (!event) return { title: "Event Not Found" };
+  return {
+    title: event.title,
+    description: event.description.slice(0, 155),
+    openGraph: {
+      title: `${event.title} | EWB India — MKCE Chapter`,
+      description: event.description.slice(0, 155),
+      ...(event.poster_url ? { images: [{ url: event.poster_url }] } : {}),
+    },
+  };
+}
 
 export default async function EventDetailPage({
   params,

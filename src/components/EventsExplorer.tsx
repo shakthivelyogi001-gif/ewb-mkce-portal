@@ -117,7 +117,7 @@ export function EventsExplorer({ events }: { events: EventRecord[] }) {
               <Link
                 key={event.id}
                 href={`/events/${event.id}`}
-                className="glass-card group flex flex-col overflow-hidden rounded-2xl transition-all hover:-translate-y-1 hover:border-emerald-500/35"
+                className="glass-card group flex flex-col overflow-hidden rounded-2xl transition-all duration-200 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-xl hover:shadow-emerald-950/25"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0f172a]">
                   {event.poster_url ? (

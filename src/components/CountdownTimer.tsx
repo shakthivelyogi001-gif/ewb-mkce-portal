@@ -94,13 +94,13 @@ export function CountdownTimer({ event }: { event: EventRecord | null }) {
         </span>
       </div>
 
-      <div className="mt-5 grid grid-cols-4 gap-2.5">
+      <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-2.5">
         {units.map((unit) => (
           <div
             key={unit.label}
-            className="rounded-xl border border-white/[0.08] bg-[#0B0F17]/90 px-2 py-3 text-center"
+            className="rounded-xl border border-white/10 bg-[#0B0F17]/90 px-1.5 py-2.5 text-center transition-colors hover:border-emerald-500/30 sm:px-2 sm:py-3"
           >
-            <div className="font-display text-2xl font-bold tabular-nums text-white sm:text-3xl">
+            <div className="font-display text-xl font-bold tabular-nums text-white sm:text-3xl">
               {typeof unit.value === "number"
                 ? String(unit.value).padStart(2, "0")
                 : unit.value}

@@ -75,7 +75,7 @@ export function ImpactCounter({ stats }: { stats: ImpactStats }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-30px" }}
             transition={{ duration: 0.45, delay: idx * 0.08 }}
-            className="glass-card group rounded-2xl p-5 transition-all hover:border-emerald-500/30"
+            className="glass-card group rounded-2xl p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/35 hover:shadow-lg hover:shadow-emerald-950/25 sm:p-5"
           >
             <div className={`inline-flex rounded-xl border p-2.5 ${item.accent}`}>
               <Icon className="h-5 w-5" />

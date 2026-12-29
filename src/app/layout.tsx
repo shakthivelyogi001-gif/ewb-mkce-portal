@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { AnnouncementBanner } from "@/components/AnnouncementBanner";
@@ -18,10 +18,62 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+export const viewport: Viewport = {
+  themeColor: "#0B0F17",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata: Metadata = {
-  title: "EWB India — MKCE Chapter | Engineering Sustainable Communities",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Engineers Without Borders (EWB) India — MKCE Chapter",
+    template: "%s | EWB India — MKCE Chapter",
+  },
   description:
-    "Official web portal and club management platform for Engineers Without Borders (EWB) India — M. Kumarasamy College of Engineering (MKCE) Student Chapter, Karur, Tamil Nadu.",
+    "Official web portal for Engineers Without Borders (EWB) India — M. Kumarasamy College of Engineering (Autonomous) Student Chapter (AAROH Student Club), Karur, Tamil Nadu. Explore sustainable engineering events, video archives, office bearers, and certificate verification.",
+  keywords: [
+    "EWB India",
+    "EWB MKCE",
+    "Engineers Without Borders",
+    "MKCE Karur",
+    "M. Kumarasamy College of Engineering",
+    "AAROH Student Club",
+    "Sustainable Engineering",
+    "Student Chapter",
+    "Certificate Verification",
+    "Tamil Nadu",
+  ],
+  authors: [{ name: "EWB India — MKCE Chapter" }],
+  creator: "EWB India — MKCE Chapter (AAROH Student Club)",
+  publisher: "M. Kumarasamy College of Engineering (Autonomous), Karur",
+  applicationName: "EWB India — MKCE Chapter Portal",
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "/",
+    siteName: "EWB India — MKCE Chapter",
+    title: "Engineers Without Borders (EWB) India — MKCE Chapter",
+    description:
+      "Engineering Sustainable Communities at M. Kumarasamy College of Engineering (Autonomous), Karur. Discover flagship events, community drives, office bearers, and verified certificates.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Engineers Without Borders (EWB) India — MKCE Chapter",
+    description:
+      "Official portal of EWB India — MKCE Chapter (AAROH Student Club), Karur. Events, media archives, leadership directory, and certificate verification.",
+  },
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export const dynamic = "force-dynamic";
