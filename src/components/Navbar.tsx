@@ -35,8 +35,8 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
-  // Hide global public navbar on admin dashboards for clean workspace focus
-  if (pathname.startsWith("/admin")) {
+  // Hide global public navbar on admin & full-screen login portal
+  if (pathname.startsWith("/admin") || pathname.startsWith("/login")) {
     return null;
   }
 

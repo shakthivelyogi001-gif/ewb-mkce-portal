@@ -1,14 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowRight, Sparkles, X } from "lucide-react";
 import type { AnnouncementSetting } from "@/types/database";
 
 export function AnnouncementBanner({ announcement }: { announcement: AnnouncementSetting }) {
+  const pathname = usePathname();
   const [dismissed, setDismissed] = useState(false);
 
-  if (!announcement.enabled || !announcement.text || dismissed) {
+  if (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/login") ||
+    !announcement.enabled ||
+    !announcement.text ||
+    dismissed
+  ) {
     return null;
   }
 
